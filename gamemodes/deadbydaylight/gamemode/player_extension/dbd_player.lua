@@ -11,14 +11,14 @@ function PLAYER:GiveItem(itemName)
     if not self.DBD.Inventory then
         self.DBD.Inventory = {}
     end
-    
+
     table.insert(self.DBD.Inventory, itemName)
     self:ChatPrint("Получен предмет: " .. itemName)
 end
 
 function PLAYER:HasItem(itemName)
     if not self.DBD.Inventory then return false end
-    
+
     for _, item in ipairs(self.DBD.Inventory) do
         if item == itemName then
             return true
@@ -29,7 +29,7 @@ end
 
 function PLAYER:RemoveItem(itemName)
     if not self.DBD.Inventory then return false end
-    
+
     for i, item in ipairs(self.DBD.Inventory) do
         if item == itemName then
             table.remove(self.DBD.Inventory, i)
@@ -98,9 +98,9 @@ function PLAYER:AddBloodPoints(amount)
     if not self.DBD.BloodPoints then
         self.DBD.BloodPoints = 0
     end
-    
+
     self.DBD.BloodPoints = self.DBD.BloodPoints + amount
-    
+
     if CLIENT then
         notification.AddLegacy("+" .. amount .. " очков крови", NOTIFY_GENERIC, 3)
     end
@@ -117,7 +117,7 @@ end
 -- Перки (будут добавлены позже)
 function PLAYER:HasPerk(perkName)
     if not self.DBD.Perks then return false end
-    
+
     for _, perk in ipairs(self.DBD.Perks) do
         if perk == perkName then
             return true
@@ -130,7 +130,7 @@ function PLAYER:AddPerk(perkName)
     if not self.DBD.Perks then
         self.DBD.Perks = {}
     end
-    
+
     if not self:HasPerk(perkName) then
         table.insert(self.DBD.Perks, perkName)
         self:ChatPrint("Получена перк: " .. perkName)
@@ -139,7 +139,7 @@ end
 
 function PLAYER:RemovePerk(perkName)
     if not self.DBD.Perks then return false end
-    
+
     for i, perk in ipairs(self.DBD.Perks) do
         if perk == perkName then
             table.remove(self.DBD.Perks, i)
@@ -159,15 +159,15 @@ end
 
 -- Проверка состояния для взаимодействия
 function PLAYER:CanRepair()
-    return self:Alive() and 
-           self:GetTeam() == TEAM_SURVIVORS and 
-           not self:IsInjured() and 
+    return self:Alive() and
+           self:GetTeam() == TEAM_SURVIVORS and
+           not self:IsInjured() and
            not self:IsExhausted()
 end
 
 function PLAYER:CanUnhook()
-    return self:Alive() and 
-           self:GetTeam() == TEAM_SURVIVORS and 
+    return self:Alive() and
+           self:GetTeam() == TEAM_SURVIVORS and
            not self:IsInjured()
 end
 
