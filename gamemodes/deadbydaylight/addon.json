@@ -1,0 +1,12 @@
+{
+	"title": "Dead By Daylight Gamemode",
+	"type": "gamemode",
+	"tags": ["fun", "roleplay", "survival", "horror"],
+	"ignore": [
+		"*.psd",
+		"*.xcf",
+		"*.txt",
+		"*.md",
+		".git*"
+	]
+}

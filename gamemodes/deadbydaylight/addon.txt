@@ -1,0 +1,9 @@
+"AddonInfo"
+{
+    "title"         "Dead By Daylight Gamemode"
+    "version"       "1.0"
+    "author"        "DBD Mode"
+    "description"   "Режим выживания в стиле Dead By Daylight. Выжившие должны отремонтировать 5 генераторов, убийца должен принести всех в жертву."
+    "type"          "gamemode"
+    "tags"          "fun,roleplay,survival,horror"
+}
