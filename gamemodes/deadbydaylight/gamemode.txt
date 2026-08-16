@@ -1,0 +1,5 @@
+-- Gamemode Info
+gamemode.SetName("Dead By Daylight")
+gamemode.SetAuthor("DBD Mode")
+gamemode.SetDescription("Режим выживания в стиле Dead By Daylight. Выжившие должны отремонтировать 5 генераторов, убийца должен принести всех в жертву.")
+gamemode.SetVersion("1.0")
