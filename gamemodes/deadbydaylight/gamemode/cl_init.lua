@@ -1,6 +1,9 @@
 if CLIENT then
     AddCSLuaFile("cl_init.lua")
     AddCSLuaFile("shared.lua")
+    
+    -- Подключаем клиентские файлы
+    include("cl_hud/dbd_hud.lua")
 end
 
 include("shared.lua")

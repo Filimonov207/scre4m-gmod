@@ -37,6 +37,11 @@ function GM:PlayerSpawn(ply)
     elseif ply:GetTeam() == TEAM_SURVIVORS then
         self:SpawnSurvivor(ply)
     end
+    
+    -- Даем базовые предметы выжившим
+    if ply:GetTeam() == TEAM_SURVIVORS then
+        ply:GiveItem("item_flashlight")
+    end
 end
 
 function GM:SpawnKiller(ply)
@@ -45,7 +50,11 @@ function GM:SpawnKiller(ply)
     ply:StripWeapons()
     
     -- Даем оружие убийцы
-    ply:Give("weapon_dbd_knife")
+    timer.Simple(0.5, function()
+        if IsValid(ply) then
+            ply:Give("weapon_dbd_knife")
+        end
+    end)
     
     ply:SetWalkSpeed(300)
     ply:SetRunSpeed(450)
@@ -145,6 +154,49 @@ function GM:StartMatch()
         ply:ChatPrint("Матч начался! Выжившие: отремонтируйте 5 генераторов. Убийца: принесите в жертву всех выживших.")
     end
 end
+
+-- Настройка взаимодействия с клавишей E
+hook.Add("PlayerUse", "DBD_PlayerUse", function(ply, ent)
+    if not IsValid(ent) then return end
+    
+    if ply:GetTeam() == TEAM_SURVIVORS then
+        -- Ремонт генератора
+        if ent:GetClass() == "dbd_generator" then
+            if ply:CanRepair() then
+                net.Start("DBD_StartRepair")
+                    net.WriteEntity(ent)
+                net.SendToServer()
+                return true
+            end
+        end
+        
+        -- Открытие сундука
+        if ent:GetClass() == "dbd_chest" then
+            if ply:CanOpenChest() then
+                net.Start("DBD_OpenChest")
+                    net.WriteEntity(ent)
+                net.SendToServer()
+                return true
+            end
+        end
+        
+        -- Спасение с крюка
+        if ent:GetClass() == "dbd_hook" then
+            local hookedPlayer = ent:GetHookedPlayer()
+            if IsValid(hookedPlayer) and hookedPlayer ~= ply then
+                if ply:CanUnhook() and ply:GetPos():Distance(ent:GetPos()) < 100 then
+                    net.Start("DBD_UnhookPlayer")
+                        net.WriteEntity(ent)
+                        net.WriteEntity(hookedPlayer)
+                    net.SendToServer()
+                    return true
+                end
+            end
+        end
+    end
+    
+    return false
+end)
 
 function GM:CanPlayerSuicide(ply)
     return false

@@ -1,6 +1,11 @@
 if SERVER then
     AddCSLuaFile("cl_init.lua")
     AddCSLuaFile("shared.lua")
+    
+    -- Подключаем файлы режима
+    include("shared.lua")
+    include("net/dbd_net.lua")
+    include("player_extension/dbd_player.lua")
 end
 
 include("shared.lua")
